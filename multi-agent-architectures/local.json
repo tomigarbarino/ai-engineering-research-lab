@@ -1,0 +1,1247 @@
+{
+  "backend": "local",
+  "environment": {
+    "python": "3.12.14",
+    "os": "Windows",
+    "machine": "AMD64",
+    "ollama_version": "0.40.18",
+    "model": {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "modified_at": "2026-09-06T19:10:33.5670752-03:00",
+      "size": 3389983735,
+      "digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.7B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    }
+  },
+  "summary": [
+    {
+      "fault": "clean",
+      "mode": "single",
+      "n": 8,
+      "complete": 7,
+      "exact": 3,
+      "correct_fields": 10,
+      "manual_queue": 6,
+      "calls": 8,
+      "errors": 1,
+      "input_tokens": 914,
+      "output_tokens": 160,
+      "median_wall_ms": 422.112
+    },
+    {
+      "fault": "clean",
+      "mode": "sequential",
+      "n": 8,
+      "complete": 6,
+      "exact": 2,
+      "correct_fields": 9,
+      "manual_queue": 6,
+      "calls": 15,
+      "errors": 2,
+      "input_tokens": 1450,
+      "output_tokens": 180,
+      "median_wall_ms": 596.139
+    },
+    {
+      "fault": "clean",
+      "mode": "parallel",
+      "n": 8,
+      "complete": 6,
+      "exact": 2,
+      "correct_fields": 10,
+      "manual_queue": 6,
+      "calls": 16,
+      "errors": 2,
+      "input_tokens": 1456,
+      "output_tokens": 192,
+      "median_wall_ms": 573.264
+    },
+    {
+      "fault": "clean",
+      "mode": "routed",
+      "n": 8,
+      "complete": 8,
+      "exact": 4,
+      "correct_fields": 12,
+      "manual_queue": 5,
+      "calls": 14,
+      "errors": 0,
+      "input_tokens": 1312,
+      "output_tokens": 168,
+      "median_wall_ms": 531.158
+    }
+  ],
+  "runs": [
+    {
+      "task": "nominal",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "pass",
+        "thermal": "pass"
+      },
+      "wall_ms": 403.277,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [80]}, \"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [15]}}",
+          "output_budget": 96,
+          "prompt_tokens": 116,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"pass\",\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 403.2555
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": false
+    },
+    {
+      "task": "nominal",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "pass"
+      },
+      "wall_ms": 577.035,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [15]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 293.6089
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [80]}}. Prior stage output for context: {\"thermal\": \"pass\"}",
+          "output_budget": 48,
+          "prompt_tokens": 105,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 283.3961
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": false
+    },
+    {
+      "task": "nominal",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "pass"
+      },
+      "wall_ms": 526.409,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [15]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 267.0105
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [80]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 525.2608
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": false
+    },
+    {
+      "task": "nominal",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "pass"
+      },
+      "wall_ms": 493.609,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [80]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 234.7175
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [15]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 493.1981
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": false
+    },
+    {
+      "task": "disagreement",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "hold"
+      },
+      "wall_ms": 606.843,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [18, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 285.9526
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [68, 67]}}. Prior stage output for context: {\"thermal\": \"review\"}",
+          "output_budget": 48,
+          "prompt_tokens": 109,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 320.8642
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "disagreement",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "hold"
+      },
+      "wall_ms": 600.045,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [68, 67]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 332.4835
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [18, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 599.4409
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "disagreement",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "hold"
+      },
+      "wall_ms": 538.744,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [68, 67]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 274.469
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [18, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 538.3479
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "disagreement",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "hold",
+        "thermal": "review"
+      },
+      "wall_ms": 436.346,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [68, 67]}, \"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [18, 19]}}",
+          "output_budget": 96,
+          "prompt_tokens": 124,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"hold\",\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 436.3346
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "missing",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "skip",
+        "pressure": "pass"
+      },
+      "wall_ms": 643.791,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": []}}",
+          "output_budget": 48,
+          "prompt_tokens": 89,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"skip\"\n}",
+          "status": "ok",
+          "elapsed_ms": 334.0498
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [90, 70]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 643.0208
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": false
+    },
+    {
+      "task": "missing",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "skip",
+        "pressure": "pass"
+      },
+      "wall_ms": 584.311,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [90, 70]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 276.2764
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": []}}",
+          "output_budget": 48,
+          "prompt_tokens": 89,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"skip\"\n}",
+          "status": "ok",
+          "elapsed_ms": 583.896
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": false
+    },
+    {
+      "task": "missing",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "pass",
+        "thermal": "review"
+      },
+      "wall_ms": 456.327,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [90, 70]}, \"thermal\": {\"max\": 18, \"min\": 12, \"reads\": []}}",
+          "output_budget": 96,
+          "prompt_tokens": 117,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"pass\",\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 456.3106
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "missing",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "skip",
+        "pressure": "pass"
+      },
+      "wall_ms": 592.181,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": []}}",
+          "output_budget": 48,
+          "prompt_tokens": 89,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"skip\"\n}",
+          "status": "ok",
+          "elapsed_ms": 285.8978
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [90, 70]}}. Prior stage output for context: {\"thermal\": \"skip\"}",
+          "output_budget": 48,
+          "prompt_tokens": 109,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 306.2558
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": false
+    },
+    {
+      "task": "negative",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 550.769,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 7, \"min\": 0, \"reads\": [4, 7]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 279.7595
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": -4, \"min\": -12, \"reads\": [-13, -3]}}",
+          "output_budget": 48,
+          "prompt_tokens": 94,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 550.303
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "negative",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "pass",
+        "thermal": "review"
+      },
+      "wall_ms": 404.546,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 7, \"min\": 0, \"reads\": [4, 7]}, \"thermal\": {\"max\": -4, \"min\": -12, \"reads\": [-13, -3]}}",
+          "output_budget": 96,
+          "prompt_tokens": 118,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"pass\",\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 404.5355
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "negative",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 560.303,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": -4, \"min\": -12, \"reads\": [-13, -3]}}",
+          "output_budget": 48,
+          "prompt_tokens": 94,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 269.9931
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 7, \"min\": 0, \"reads\": [4, 7]}}. Prior stage output for context: {\"thermal\": \"review\"}",
+          "output_budget": 48,
+          "prompt_tokens": 105,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 290.2902
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "negative",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 541.069,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": -4, \"min\": -12, \"reads\": [-13, -3]}}",
+          "output_budget": 48,
+          "prompt_tokens": 94,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 274.9996
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 7, \"min\": 0, \"reads\": [4, 7]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 540.3649
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "upstream_inactive",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "pass",
+        "thermal": "skip"
+      },
+      "wall_ms": 386.327,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 55, \"min\": 40, \"reads\": [40, 60]}, \"thermal\": null}",
+          "output_budget": 96,
+          "prompt_tokens": 100,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"pass\",\n  \"thermal\": \"skip\"\n}",
+          "status": "ok",
+          "elapsed_ms": 386.3118
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": false
+    },
+    {
+      "task": "upstream_inactive",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {},
+      "wall_ms": 279.908,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": null}",
+          "output_budget": 48,
+          "prompt_tokens": 72,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"null\"\n}",
+          "status": "error",
+          "reason": "invalid result schema",
+          "elapsed_ms": 279.8885
+        }
+      ],
+      "completed": false,
+      "exact": false,
+      "correct_fields": 0,
+      "manual_queue": true
+    },
+    {
+      "task": "upstream_inactive",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "pressure": "review"
+      },
+      "wall_ms": 518.981,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": null}",
+          "output_budget": 48,
+          "prompt_tokens": 72,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"null\"\n}",
+          "status": "error",
+          "reason": "invalid result schema",
+          "elapsed_ms": 248.469
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 55, \"min\": 40, \"reads\": [40, 60]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 518.0418
+        }
+      ],
+      "completed": false,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "upstream_inactive",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "skip",
+        "pressure": "review"
+      },
+      "wall_ms": 260.417,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 55, \"min\": 40, \"reads\": [40, 60]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 259.9297
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": true
+    },
+    {
+      "task": "both_uncertain",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 600.097,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 21, \"min\": 16, \"reads\": [14, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 290.116
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": []}}. Prior stage output for context: {\"thermal\": \"review\"}",
+          "output_budget": 48,
+          "prompt_tokens": 102,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 309.9586
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "both_uncertain",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 557.013,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": []}}",
+          "output_budget": 48,
+          "prompt_tokens": 89,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 281.0034
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 21, \"min\": 16, \"reads\": [14, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 556.5519
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "both_uncertain",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "review",
+        "pressure": "pass"
+      },
+      "wall_ms": 523.572,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 21, \"min\": 16, \"reads\": [14, 19]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 250.8777
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": []}}",
+          "output_budget": 48,
+          "prompt_tokens": 89,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 522.8265
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "both_uncertain",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "skip",
+        "thermal": "review"
+      },
+      "wall_ms": 493.08,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": []}, \"thermal\": {\"max\": 21, \"min\": 16, \"reads\": [14, 19]}}",
+          "output_budget": 96,
+          "prompt_tokens": 118,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"skip\",\n  \"thermal\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 493.0602
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "boundary",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "review"
+      },
+      "wall_ms": 606.553,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [69, 91]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 308.6029
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 8, \"min\": 8, \"reads\": [8, 8]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 605.7614
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "boundary",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "review"
+      },
+      "wall_ms": 621.776,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [69, 91]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 331.8612
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 8, \"min\": 8, \"reads\": [8, 8]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 621.033
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "boundary",
+      "mode": "single",
+      "fault": "clean",
+      "output": {
+        "pressure": "review",
+        "thermal": "pass"
+      },
+      "wall_ms": 431.405,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [69, 91]}, \"thermal\": {\"max\": 8, \"min\": 8, \"reads\": [8, 8]}}",
+          "output_budget": 96,
+          "prompt_tokens": 120,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"review\",\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 431.3934
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "boundary",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "pass",
+        "pressure": "review"
+      },
+      "wall_ms": 608.892,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 8, \"min\": 8, \"reads\": [8, 8]}}",
+          "output_budget": 48,
+          "prompt_tokens": 92,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"pass\"\n}",
+          "status": "ok",
+          "elapsed_ms": 290.6081
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": {\"max\": 90, \"min\": 70, \"reads\": [69, 91]}}. Prior stage output for context: {\"thermal\": \"pass\"}",
+          "output_budget": 48,
+          "prompt_tokens": 109,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"review\"\n}",
+          "status": "ok",
+          "elapsed_ms": 318.259
+        }
+      ],
+      "completed": true,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "one_track",
+      "mode": "routed",
+      "fault": "clean",
+      "output": {
+        "pressure": "skip",
+        "thermal": "hold"
+      },
+      "wall_ms": 301.113,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [10, 11]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 300.6421
+        }
+      ],
+      "completed": true,
+      "exact": true,
+      "correct_fields": 2,
+      "manual_queue": false
+    },
+    {
+      "task": "one_track",
+      "mode": "single",
+      "fault": "clean",
+      "output": {},
+      "wall_ms": 412.82,
+      "events": [
+        {
+          "fields": [
+            "thermal",
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": null, \"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [10, 11]}}",
+          "output_budget": 96,
+          "prompt_tokens": 101,
+          "output_tokens": 20,
+          "raw": "{\n  \"pressure\": \"null\",\n  \"thermal\": \"hold\"\n}",
+          "status": "error",
+          "reason": "invalid result schema",
+          "elapsed_ms": 412.8028
+        }
+      ],
+      "completed": false,
+      "exact": false,
+      "correct_fields": 0,
+      "manual_queue": true
+    },
+    {
+      "task": "one_track",
+      "mode": "sequential",
+      "fault": "clean",
+      "output": {
+        "thermal": "hold"
+      },
+      "wall_ms": 625.303,
+      "events": [
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [10, 11]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 317.8306
+        },
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": null}. Prior stage output for context: {\"thermal\": \"hold\"}",
+          "output_budget": 48,
+          "prompt_tokens": 84,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"null\"\n}",
+          "status": "error",
+          "reason": "invalid result schema",
+          "elapsed_ms": 307.4459
+        }
+      ],
+      "completed": false,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    },
+    {
+      "task": "one_track",
+      "mode": "parallel",
+      "fault": "clean",
+      "output": {
+        "thermal": "hold"
+      },
+      "wall_ms": 589.514,
+      "events": [
+        {
+          "fields": [
+            "pressure"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"pressure\": null}",
+          "output_budget": 48,
+          "prompt_tokens": 72,
+          "output_tokens": 12,
+          "raw": "{\n  \"pressure\": \"null\"\n}",
+          "status": "error",
+          "reason": "invalid result schema",
+          "elapsed_ms": 307.4947
+        },
+        {
+          "fields": [
+            "thermal"
+          ],
+          "prompt": "Classify each requested telemetry channel. Null channel: skip. Empty reads: review. All reads inside the inclusive min/max range: pass. All outside: hold. Mixed: review. Return a JSON object with exactly the requested channel keys and lowercase labels. Requested channels: {\"thermal\": {\"max\": 18, \"min\": 12, \"reads\": [10, 11]}}",
+          "output_budget": 48,
+          "prompt_tokens": 96,
+          "output_tokens": 12,
+          "raw": "{\n  \"thermal\": \"hold\"\n}",
+          "status": "ok",
+          "elapsed_ms": 589.0301
+        }
+      ],
+      "completed": false,
+      "exact": false,
+      "correct_fields": 1,
+      "manual_queue": true
+    }
+  ]
+}

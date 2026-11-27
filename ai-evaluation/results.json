@@ -1,0 +1,110 @@
+{
+  "automatic": {
+    "fp": 80,
+    "fn": 72,
+    "tp": 604,
+    "tn": 444,
+    "review": 0,
+    "n": 1200,
+    "coverage": 1.0,
+    "selective_risk": 0.12666666666666668,
+    "accept_precision": 0.8830409356725146,
+    "review_hours_at_3min": 0.0,
+    "loss_per_case": 0.4533333333333333
+  },
+  "review_all": {
+    "fp": 0,
+    "fn": 0,
+    "tp": 0,
+    "tn": 0,
+    "review": 1200,
+    "n": 1200,
+    "coverage": 0.0,
+    "selective_risk": null,
+    "accept_precision": null,
+    "review_hours_at_3min": 60.0,
+    "loss_per_case": 0.5
+  },
+  "fixed_band": {
+    "fp": 37,
+    "fn": 28,
+    "tp": 500,
+    "tn": 371,
+    "review": 264,
+    "n": 1200,
+    "coverage": 0.78,
+    "selective_risk": 0.06944444444444445,
+    "accept_precision": 0.931098696461825,
+    "review_hours_at_3min": 13.2,
+    "loss_per_case": 0.31083333333333335
+  },
+  "selected": {
+    "fp": 11,
+    "fn": 39,
+    "tp": 348,
+    "tn": 388,
+    "review": 414,
+    "n": 1200,
+    "coverage": 0.655,
+    "selective_risk": 0.06361323155216285,
+    "accept_precision": 0.9693593314763231,
+    "review_hours_at_3min": 20.7,
+    "loss_per_case": 0.2833333333333333
+  },
+  "python": "3.12.14",
+  "splits": {
+    "calibration": [
+      4101,
+      600
+    ],
+    "tuning": [
+      4102,
+      600
+    ],
+    "test": [
+      4103,
+      1200
+    ]
+  },
+  "temperature": 1.7,
+  "thresholds": [
+    0.25,
+    0.95
+  ],
+  "calibration_before": {
+    "brier": 0.10441890393373933,
+    "ece_10_bins": 0.07203410642839468
+  },
+  "calibration_after": {
+    "brier": 0.0972477594785335,
+    "ece_10_bins": 0.0371738638049109
+  },
+  "difficulty": {
+    "clear": {
+      "fp": 0,
+      "fn": 4,
+      "tp": 308,
+      "tn": 333,
+      "review": 209,
+      "n": 854,
+      "coverage": 0.7552693208430913,
+      "selective_risk": 0.006201550387596899,
+      "accept_precision": 1.0,
+      "review_hours_at_3min": 10.45,
+      "loss_per_case": 0.13173302107728338
+    },
+    "ambiguous": {
+      "fp": 11,
+      "fn": 35,
+      "tp": 40,
+      "tn": 55,
+      "review": 205,
+      "n": 346,
+      "coverage": 0.407514450867052,
+      "selective_risk": 0.3262411347517731,
+      "accept_precision": 0.7843137254901961,
+      "review_hours_at_3min": 10.25,
+      "loss_per_case": 0.6575144508670521
+    }
+  }
+}

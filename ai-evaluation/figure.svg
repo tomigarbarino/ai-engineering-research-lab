@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 285" role="img" aria-labelledby="t d">
+<title id="t">What happens to 1,200 held-out cases?</title>
+<desc id="d">Stacked bars show correct automated decisions, automated errors and queued reviews. Counts are printed below each bar.</desc>
+<rect width="740" height="285" fill="#111613"/>
+<g font-family="system-ui,sans-serif" fill="#f7f5eb">
+<text x="24" y="36" font-size="22">Disposition of 1,200 held-out synthetic cases</text>
+<text x="24" y="79" font-size="17">Automatic</text>
+<rect x="151.00" y="63" width="484.70" height="20" fill="#7fe1b1"/>
+<rect x="635.70" y="63" width="70.30" height="20" fill="#ff9a92"/>
+<rect x="706.00" y="63" width="0.00" height="20" fill="#a9b7ef"/>
+<text x="151" y="104" font-size="14">1048 correct automated · 152 automated errors · 0 for review</text>
+<text x="24" y="151" font-size="17">Tuned policy</text>
+<rect x="151.00" y="135" width="340.40" height="20" fill="#7fe1b1"/>
+<rect x="491.40" y="135" width="23.12" height="20" fill="#ff9a92"/>
+<rect x="514.52" y="135" width="191.47" height="20" fill="#a9b7ef"/>
+<text x="151" y="176" font-size="14">736 correct automated · 50 automated errors · 414 for review</text>
+<text x="24" y="223" font-size="17">Review all</text>
+<rect x="151.00" y="207" width="0.00" height="20" fill="#7fe1b1"/>
+<rect x="151.00" y="207" width="0.00" height="20" fill="#ff9a92"/>
+<rect x="151.00" y="207" width="555.00" height="20" fill="#a9b7ef"/>
+<text x="151" y="248" font-size="14">0 correct automated · 0 automated errors · 1200 for review</text>
+</g></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" role="img" aria-labelledby="title desc">
+<title id="title">Exact matches on eight paired local model tasks</title>
+<desc id="desc">Number of synthetic packets receiving both expected labels by architecture.</desc>
+<rect width="680" height="270" fill="#16212b"/><g font-family="sans-serif" fill="#ffffff">
+<text x="22" y="32" font-size="20">Both labels correct · 8 paired packets</text>
+<text x="22" y="83" font-size="17">single</text>
+<rect x="160" y="68" width="360" height="20" fill="#324758"/>
+<rect x="160" y="68" width="135.0" height="20" fill="#9de0ca"/>
+<text x="540" y="83" font-size="16">3 / 8</text>
+<text x="22" y="130" font-size="17">sequential</text>
+<rect x="160" y="115" width="360" height="20" fill="#324758"/>
+<rect x="160" y="115" width="90.0" height="20" fill="#9de0ca"/>
+<text x="540" y="130" font-size="16">2 / 8</text>
+<text x="22" y="177" font-size="17">parallel</text>
+<rect x="160" y="162" width="360" height="20" fill="#324758"/>
+<rect x="160" y="162" width="90.0" height="20" fill="#9de0ca"/>
+<text x="540" y="177" font-size="16">2 / 8</text>
+<text x="22" y="224" font-size="17">routed</text>
+<rect x="160" y="209" width="360" height="20" fill="#324758"/>
+<rect x="160" y="209" width="180.0" height="20" fill="#9de0ca"/>
+<text x="540" y="224" font-size="16">4 / 8</text>
+<text x="22" y="250" font-size="14">Qwen3.5 4B · synthetic telemetry · one evaluation per packet and pattern</text></g></svg>

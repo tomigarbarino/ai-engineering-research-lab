@@ -1,0 +1,164 @@
+[
+  {
+    "id": "nominal",
+    "thermal": {
+      "min": 12,
+      "max": 18,
+      "reads": [
+        15
+      ]
+    },
+    "pressure": {
+      "min": 70,
+      "max": 90,
+      "reads": [
+        80
+      ]
+    },
+    "gold": {
+      "thermal": "pass",
+      "pressure": "pass"
+    }
+  },
+  {
+    "id": "disagreement",
+    "thermal": {
+      "min": 12,
+      "max": 18,
+      "reads": [
+        18,
+        19
+      ]
+    },
+    "pressure": {
+      "min": 70,
+      "max": 90,
+      "reads": [
+        68,
+        67
+      ]
+    },
+    "gold": {
+      "thermal": "review",
+      "pressure": "hold"
+    }
+  },
+  {
+    "id": "missing",
+    "thermal": {
+      "min": 12,
+      "max": 18,
+      "reads": []
+    },
+    "pressure": {
+      "min": 70,
+      "max": 90,
+      "reads": [
+        90,
+        70
+      ]
+    },
+    "gold": {
+      "thermal": "review",
+      "pressure": "pass"
+    }
+  },
+  {
+    "id": "negative",
+    "thermal": {
+      "min": -12,
+      "max": -4,
+      "reads": [
+        -13,
+        -3
+      ]
+    },
+    "pressure": {
+      "min": 0,
+      "max": 7,
+      "reads": [
+        4,
+        7
+      ]
+    },
+    "gold": {
+      "thermal": "hold",
+      "pressure": "pass"
+    }
+  },
+  {
+    "id": "upstream_inactive",
+    "thermal": null,
+    "pressure": {
+      "min": 40,
+      "max": 55,
+      "reads": [
+        40,
+        60
+      ]
+    },
+    "gold": {
+      "thermal": "skip",
+      "pressure": "review"
+    }
+  },
+  {
+    "id": "both_uncertain",
+    "thermal": {
+      "min": 16,
+      "max": 21,
+      "reads": [
+        14,
+        19
+      ]
+    },
+    "pressure": {
+      "min": 70,
+      "max": 90,
+      "reads": []
+    },
+    "gold": {
+      "thermal": "review",
+      "pressure": "review"
+    }
+  },
+  {
+    "id": "boundary",
+    "thermal": {
+      "min": 8,
+      "max": 8,
+      "reads": [
+        8,
+        8
+      ]
+    },
+    "pressure": {
+      "min": 70,
+      "max": 90,
+      "reads": [
+        69,
+        91
+      ]
+    },
+    "gold": {
+      "thermal": "pass",
+      "pressure": "hold"
+    }
+  },
+  {
+    "id": "one_track",
+    "thermal": {
+      "min": 12,
+      "max": 18,
+      "reads": [
+        10,
+        11
+      ]
+    },
+    "pressure": null,
+    "gold": {
+      "thermal": "hold",
+      "pressure": "skip"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 245" role="img"><title>Mean retrieved words per question</title><rect width="680" height="245" fill="#17212b"/><g fill="white" font-family="sans-serif" font-size="16"><text x="20" y="30">Mean retrieved words per question · 18 synthetic questions</text>
+<text x="20" y="65">document/overlap</text><rect x="200" y="49" width="350.4" height="19" fill="#95d4c3"/><text x="560.4" y="65">50.1</text>
+<text x="20" y="109">document/bm25</text><rect x="200" y="93" width="348.4" height="19" fill="#95d4c3"/><text x="558.4" y="109">49.8</text>
+<text x="20" y="153">section/overlap</text><rect x="200" y="137" width="140.4" height="19" fill="#95d4c3"/><text x="350.4" y="153">20.1</text>
+<text x="20" y="197">section/bm25</text><rect x="200" y="181" width="137.3" height="19" fill="#95d4c3"/><text x="347.3" y="197">19.6</text></g></svg>

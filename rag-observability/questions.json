@@ -1,0 +1,159 @@
+[
+  {
+    "id": "Q01",
+    "question": "Which cloth cleans Aurora darkroom trays?",
+    "target": "answer",
+    "acceptable_sources": [
+      "aurora-handbook#cleaning"
+    ],
+    "expected_phrase": "violet cloth"
+  },
+  {
+    "id": "Q02",
+    "question": "What is the Beacon reservation duration?",
+    "target": "answer",
+    "acceptable_sources": [
+      "beacon-handbook#reservation"
+    ],
+    "expected_phrase": "90 minutes"
+  },
+  {
+    "id": "Q03",
+    "question": "Where does the Aurora darkroom store unexposed paper?",
+    "target": "answer",
+    "acceptable_sources": [
+      "aurora-handbook#storage"
+    ],
+    "expected_phrase": "amber shelf"
+  },
+  {
+    "id": "Q04",
+    "question": "Which shelf holds new photo paper in Beacon?",
+    "target": "answer",
+    "acceptable_sources": [
+      "beacon-handbook#storage"
+    ],
+    "expected_phrase": "jade shelf"
+  },
+  {
+    "id": "Q05",
+    "question": "What do I bring to register a Delta ceramics batch?",
+    "target": "answer",
+    "acceptable_sources": [
+      "delta-handbook#intake"
+    ],
+    "expected_phrase": "numbered tile"
+  },
+  {
+    "id": "Q06",
+    "question": "Where do I collect Cinder ceramics?",
+    "target": "answer",
+    "acceptable_sources": [
+      "cinder-handbook#collection"
+    ],
+    "expected_phrase": "locker 14"
+  },
+  {
+    "id": "Q07",
+    "question": "Who handles notices for delayed Delta firing?",
+    "target": "answer",
+    "acceptable_sources": [
+      "delta-handbook#delay"
+    ],
+    "expected_phrase": "glaze desk"
+  },
+  {
+    "id": "Q08",
+    "question": "Which ledger records observations at Ember?",
+    "target": "answer",
+    "acceptable_sources": [
+      "ember-handbook#logging"
+    ],
+    "expected_phrase": "dusk ledger"
+  },
+  {
+    "id": "Q09",
+    "question": "Where do I collect the Fjord telescope cabinet key?",
+    "target": "answer",
+    "acceptable_sources": [
+      "fjord-handbook#access"
+    ],
+    "expected_phrase": "east kiosk"
+  },
+  {
+    "id": "Q10",
+    "question": "How many minutes can I reserve the Ember telescope?",
+    "target": "answer",
+    "acceptable_sources": [
+      "ember-handbook#reservation"
+    ],
+    "expected_phrase": "60 minutes"
+  },
+  {
+    "id": "Q11",
+    "question": "Which logbook do I use at Fjord?",
+    "target": "answer",
+    "acceptable_sources": [
+      "fjord-handbook#logging"
+    ],
+    "expected_phrase": "dawn ledger"
+  },
+  {
+    "id": "Q12",
+    "question": "Where do completed Delta pots go?",
+    "target": "answer",
+    "acceptable_sources": [
+      "delta-handbook#collection"
+    ],
+    "expected_phrase": "locker 21"
+  },
+  {
+    "id": "Q13",
+    "question": "What do I show for a Cinder batch?",
+    "target": "answer",
+    "acceptable_sources": [
+      "cinder-handbook#intake"
+    ],
+    "expected_phrase": "stamped clay card"
+  },
+  {
+    "id": "Q14",
+    "question": "Who receives a delayed Cinder firing notice?",
+    "target": "answer",
+    "acceptable_sources": [
+      "cinder-handbook#delay"
+    ],
+    "expected_phrase": "clay desk"
+  },
+  {
+    "id": "Q15",
+    "question": "How long is a Fjord telescope reservation?",
+    "target": "conflict",
+    "acceptable_sources": [
+      "fjord-handbook#reservation",
+      "fjord-circular#reservation"
+    ],
+    "expected_phrase": null
+  },
+  {
+    "id": "Q16",
+    "question": "What is the membership price at Aurora?",
+    "target": "unknown",
+    "acceptable_sources": [],
+    "expected_phrase": null
+  },
+  {
+    "id": "Q17",
+    "question": "Where are the Fjord telescope batteries kept?",
+    "target": "unknown",
+    "acceptable_sources": [],
+    "expected_phrase": null
+  },
+  {
+    "id": "Q18",
+    "question": "Who can authorize a Delta refund?",
+    "target": "unknown",
+    "acceptable_sources": [],
+    "expected_phrase": null
+  }
+]

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Use this metadata when citing the research software and fixtures."
+title: "AI Engineering Research Lab"
+type: software
+authors:
+  - name: "AI Engineering Research Lab"
+version: "1.0.0"
+repository-code: "https://github.com/tomigarbarino/ai-engineering-research-lab"
+url: "https://tomasgarbarino.com/research"
